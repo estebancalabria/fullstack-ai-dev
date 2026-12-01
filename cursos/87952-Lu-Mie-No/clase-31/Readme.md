@@ -79,7 +79,16 @@
 
 * Una vez que termino el entrenamiento esos valores no se tocan y depend del modelo
   * Encoder : Convierte un documento en un vector de embeddings
-   
+
+## Distancia Coseno
+
+<img width="750" height="370" alt="image" src="https://github.com/user-attachments/assets/1131b948-befc-43b9-98e0-2cd5ff34ad67" />
+
+> [!NOTE]
+> Para calcular la distancia enntre dos vectores se utiliza la distancia coseno, que es una medida que nos dice si dos vectores apuntan en la misma direccion
+
+* Si la distnacia coseno es 1 -> Los dos vectores apuntan para el mismo lado (ejemplo [1,1] y [2,2]
+* Si la distancia coseo es -1 son apuestos
  
 ## Embeddings y Tokens
 
@@ -123,4 +132,101 @@
 ---
 # BREAK hasta y 15
 ---
-# Virtual Enviroments
+
+## Setup Google Colab
+
+* https://colab.research.google.com/drive/1SgXukQ16Iuu46UN3uai5udknSumORGBC?usp=sharing
+
+## Nuestro Hola mundo de Embbeddings en Python
+
+* Vamos a usar este modelo
+  * https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+* Vamos a usar la libreria Sentence Transformers
+  * Es una libreria de HF
+  * Utiliza pytorch por detras
+  * Permite convertir texto en embeddings
+
+* Fuente de datos
+```
+documentos = [
+    "Python es un lenguaje de programacion facil de usar",
+    "Donald Trump sube los aranceles a las importaciones",
+    "Los mamiferos de Alaska migran cuando cambia la estacion",
+    "Se descubre un nuevo amante de la China Suarez"
+]
+```
+
+* Descargamos el modelo del HF
+```
+from sentence_transformers import SentenceTransformer, util
+
+modelo_embeddings = SentenceTransformer('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')
+
+print(modelo_embeddings)
+```
+
+* Calculamos los embeddings de los documentos
+```python
+embeddings = modelo_embeddings.encode(documentos)
+```
+
+* Explorando lo que devuelve el metodo encode
+```python
+print("Los embedings son de typo:")
+print(type(embeddings))
+
+print("Todos los documento los convertimos en una lista de embeddings:")
+print(embeddings)
+
+print("En total tenemos tantos embeddings como documentos:")
+print(len(embeddings))
+
+print("Si quiero ver el primer Embedding:")
+print(embeddings[0])
+
+print("Que es un array de numpy")
+print(type(embeddings[0]))
+
+print("Segun el modelo que elegimos cada embeding tiene la siguiente longitud")
+print(len(embeddings[0]))
+```
+
+* Vamos a hacer la busqeuda semantica, primero el usuario pregunta
+
+```python
+pregunta = input("Que desea saber asi busco los docuemntos relacionados: ")
+
+embedding_pregunta = modelo_embeddings.encode(pregunta)
+```
+
+* Vemos el embedding de lo que pregunta
+
+```python
+pregunta = input("Que desea saber asi busco los docuemntos relacionados: ")
+
+embedding_pregunta = modelo_embeddings.encode(pregunta)
+```
+
+* Ejemplo completo
+
+```
+from sentence_transformers import util
+import torch
+
+pregunta = input("Que desea saber asi busco los docuemntos relacionados: ")
+
+embedding_pregunta = modelo_embeddings.encode(pregunta)
+
+similitudes = util.cos_sim(embedding_pregunta, embeddings)[0]
+
+#Las similitudes me devvuelve un valor entre -1 y 1. 
+# Cuanto mas cercano a 1, mas parecidos son
+print(similitudes)
+
+maximaSimilitud = max(similitudes)
+posicionMaximaSimilitud = torch.argmax(similitudes)
+
+print(f"La maxima similutud es {maximaSimilitud} correspondiente al documento {posicionMaximaSimilitud}")
+
+print(documentos[posicionMaximaSimilitud]);
+```
