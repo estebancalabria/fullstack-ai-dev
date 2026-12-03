@@ -164,3 +164,82 @@ demo.launch()
 ---
 Break - Hasta y 15 
 ---
+
+# RAG con LLM
+
+* Primero sacamos una api key de groq y la ponemos en el Colab
+   * https://console.groq.com/home
+   * https://console.groq.com/keys
+  
+```python
+api_key = input("Ingrese su Api Key: ")
+```
+
+* Ahora le incorporamos un LLM
+
+```
+from openai import OpenAI
+
+# Vamos a mostrar ahora dos documentos mas relevanes
+pregunta = input("Ingrese su pregunta que el asistente respondera: ")
+
+embedding_pregunta = modelo.encode(pregunta)
+
+similitudes = util.cos_sim(embedding_pregunta, embeddings)
+
+topk_similiares = torch.topk(similitudes, 2)
+
+contexto = ""
+for indice in topk_similiares.indices[0]:
+    contexto = contexto + " " + chunks[indice]
+
+system_prompt = f"""
+Eres un asistente de atencion al publico. 
+Los usuarios te van a hacer preguntas relacionadas sobre horario de atencion, requerimientos, etc
+Tu objetivo es darle una respuesta cordial y correcta basada en el contexto indicado
+Si no sabes la respuesta no inventes una sino disculpate y di sinceramente que no puedes ayudar al usuario
+Si te hablan de alguna cosa que no tiene que ver con el objetivo propuesto, rechaza amablemente la indicacion
+El contexto es:
+{contexto}
+"""
+
+client = OpenAI(
+    api_key=api_key,
+    base_url="https://api.groq.com/openai/v1",
+)
+
+response = client.responses.create(
+    input="Explain the importance of fast language models",
+    model="openai/gpt-oss-20b",
+)
+
+response = client.chat.completions.create(
+    model="openai/gpt-oss-20b",
+    messages=[
+        {
+            "role": "system",
+            "content": system_prompt
+        },
+        {
+            "role": "user",
+            "content": pregunta
+        }
+    ]
+)
+
+print(response.choices[0].message.content)
+```
+
+# EJERCICIO PARA USTEDES
+# GENERAR UN CHATBOT COMO EL QUE HICIMOS Y QUE TENGA UNA INTERFAZ GRADIO
+
+* A medida que lo vayan terminando completar en: (Si no lo terminan completar igual con lo que tengan)
+> https://docs.google.com/forms/d/e/1FAIpQLScNuUfxJ0VBrcfDh6I7xmwl2L7T7nqWlHOH2nJDzTh1hhw73g/viewform?usp=publish-editor
+
+# Para el portfolio que armen no puede faltar un chatbot con un RAG
+
+# Proxima Clases
+
+* Bases de datos Vectoriales para Embbedings
+* Almacenamiento de Embeddings en Bases de Datos SQL
+  
