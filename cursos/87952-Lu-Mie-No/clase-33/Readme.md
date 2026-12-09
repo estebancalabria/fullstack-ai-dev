@@ -1,0 +1,157 @@
+# Clase 33 - 9 de Diciembre del 2026
+
+# Repaso
+
+* RAG
+  * Chunking
+    * Dividir un documento en fragmentos
+  * Inntegrar RAG con LLM
+    * Proceso
+      * Tenemos ModeloLLM por API y el Modelo de Embedings
+      * Creamos nuestra base de conocimiento (en memoria por ahora) y guardamos los embedings de todos los documentos\
+      * El usuario ingresa un prompt
+      * Calculamos los Embedings al prompt buscabamos los doscumentos/chunks mas relaconados para armar un contexto
+      * Le pasabamos el prompt mas el contexto al LLM
+      * Obteniamos una respuestas contextualizada y reduciamos las alunaciones
+      * Importante definir el system prompt con el comportamiento del agente
+  * Hicimos un TP
+    * Un chat de atencion con un FAQ (Preguntas frecuentes
+    * Le hicimos una interfaz con Gradio
+
+  
+# Novedades
+
+* La IA se rebela?
+  * https://news.dropstab.com/es/aggregator/n0vggrs1-microsoft-warns-ai-is-already-communicating-in-neuralese
+  * https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/
+* Artex
+  * https://github.com/BaaRai/ARTEX
+* REA (Reverse Engineer Anything)
+  * https://github.com/morluto/rea
+  * https://www.youtube.com/watch?v=Tm7fqg28SIg
+  * Algunos que los usan
+    * REA Tick Tok
+      * https://www.youtube.com/shorts/Sr9MuHiDptA
+    * REA Angry Birds
+      * https://www.youtube.com/shorts/Sr9MuHiDptA
+
+# Proceso de RAG
+
+```mermaid
+
+flowchart TD
+    %% ACTORES
+    U["👤 Usuario"]
+    ADM["👨‍💻 Administrador / Desarrollador"]
+    LLM["🤖 Modelo de lenguaje (LLM)"]
+    
+    %% INGESTA
+    subgraph ING["1. INGESTA DE DOCUMENTOS"]
+        DOC["📄 Documentos originales<br/>PDF, DOCX, MD, RST, HTML, etc."]
+        SRC["📂 Repositorio / Fuente documental"]
+        EXT["Extractor de texto<br/>y metadatos"]
+        CLEAN["Limpieza y normalización<br/>del contenido"]
+        VALID{"¿Contenido válido<br/>para indexar?"}
+        DOC --> SRC --> EXT --> CLEAN --> VALID
+        VALID -- No --> DISC["Descartar o registrar error"]
+    end
+
+    %% CHUNKING
+    subgraph CH["2. FRAGMENTACIÓN (CHUNKING)"]
+        SPLIT["Dividir documentos<br/>en fragmentos (chunks)"]
+        TOK["Tokenizador<br/>calcula tokens por fragmento"]
+        LIMIT{"¿Chunk dentro<br/>del límite de tokens?"}
+        ADJUST["Ajustar tamaño<br/>y solapamiento"]
+        META["Asignar metadatos:<br/>documento, página, sección,<br/>ruta, habilidad, versión"]
+        VALID -- Sí --> SPLIT
+        SPLIT --> TOK --> LIMIT
+        LIMIT -- No --> ADJUST --> SPLIT
+        LIMIT -- Sí --> META
+    end
+
+    %% EMBEDDINGS
+    subgraph EMB["3. GENERACIÓN DE EMBEDDINGS"]
+        MODEL["Modelo de embeddings"]
+        VECTOR["Convertir cada chunk<br/>en vector numérico"]
+        DIM["Obtener dimensión<br/>del vector"]
+        META --> MODEL --> VECTOR --> DIM
+    end
+
+    %% STORAGE
+    subgraph DB["4. ALMACENAMIENTO E INDEXACIÓN VECTORIAL"]
+        STORE["Guardar vector + texto<br/>+ metadatos + identificador"]
+        VDB[("🗄️ Base de datos vectorial")]
+        INDEX["Crear / actualizar índice<br/>vectorial"]
+        READY["Colección disponible<br/>para consultas"]
+        DIM --> STORE --> VDB --> INDEX --> READY
+    end
+
+    %% QUERY
+    subgraph QUERY["5. CONSULTA Y RECUPERACIÓN"]
+        Q["Usuario formula una pregunta"]
+        QTOK["Tokenizador<br/>analiza la consulta"]
+        QEMB["Modelo de embeddings<br/>genera vector de consulta"]
+        SEARCH["Búsqueda por similitud<br/>en el índice vectorial"]
+        FILTER["Aplicar filtros de metadatos<br/>y permisos"]
+        RANK["Ordenar resultados<br/>por relevancia"]
+        TOPK["Seleccionar Top-K chunks"]
+        Q --> QTOK --> QEMB --> SEARCH --> FILTER --> RANK --> TOPK
+        READY --> SEARCH
+    end
+
+    %% GENERATION
+    subgraph GEN["6. GENERACIÓN DE RESPUESTA"]
+        CTX["Construir contexto:<br/>pregunta + chunks recuperados<br/>+ instrucciones del sistema"]
+        CTOK["Calcular tokens del contexto<br/>y verificar ventana disponible"]
+        PROMPT["Enviar prompt al LLM"]
+        ANSWER["Generar respuesta<br/>basada en el contexto"]
+        SOURCES["Incluir referencias<br/>a documentos y fragmentos"]
+        CTOK --> PROMPT --> ANSWER --> SOURCES
+        TOPK --> CTX --> CTOK
+        U --> Q
+    end
+
+    %% DELIVERY AND OPERATIONS
+    SOURCES --> RESP["📨 Respuesta al usuario"]
+    RESP --> U
+
+    ADM --> SRC
+    ADM --> MODEL
+    ADM --> VDB
+    ADM --> INDEX
+
+    LLM --> ANSWER
+
+```
+
+# Base de datos Vectoriales
+
+> Investigar cuales son las bases de datos vectoriales mas utilizadas hoy en dia y para apreder
+
+* Bases de Datos Vectoriales
+  * Base de datos Vectoriales Puras
+    * ChromaDB
+      * https://www.trychroma.com/products/chromadb
+    * PineCone
+      * https://www.pinecone.io/
+    * QDrant
+      * https://qdrant.tech/
+    * Weviate
+      * https://weaviate.io/
+    * Faiss
+      * https://faiss.ai/index.html
+  * Base de Datos que incorporan guardar embedding
+    * Bases de datos Relacionales
+      * PostgreSQL
+          * https://github.com/pgvector/pgvector
+      * SQL Server
+          * Soporta tipo de datos VECTOR
+      * SQLite
+        * Tiene SQLite vec para manejar vectores
+    * Base de datos No Relacionales
+      * MongoDB
+        * MongoDB Vector Search
+     
+* Las bases de datos Vectoriales se utilizan para calcular los embeddigns de un texto
+    * -> NO . Solamente Almacenan, indexan y buscan
+    * Los modelos de Embeddings son necesesarios     
