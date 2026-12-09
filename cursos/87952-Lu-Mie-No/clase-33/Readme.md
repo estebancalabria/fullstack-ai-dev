@@ -155,3 +155,25 @@ flowchart TD
 * Las bases de datos Vectoriales se utilizan para calcular los embeddigns de un texto
     * -> NO . Solamente Almacenan, indexan y buscan
     * Los modelos de Embeddings son necesesarios     
+
+* Que base de datos elijo?
+ * Depende del proyecto
+
+* Evaluemos que base de datos de Embeeddings conviene
+  
+```
+Que base de datos de Embeddings para RAG elijo? Depdende del proyecto?
+```
+
+* Tabla comparativa
+
+```
+| Base de datos | Modelo | Mejor caso de uso |
+| :--- | :--- | :--- |
+| Pinecone | Cloud gestionado (Propietario) | Producción rápida sin gestión de infraestructura |
+| Qdrant | Open-source / Cloud | Alto rendimiento y filtrado estricto de metadatos |
+| pgvector | Open-source (Extensión Postgres) | Proyectos que ya usan PostgreSQL y buscan simplicidad |
+| Milvus | Open-source / Cloud (Zilliz) | Volúmenes masivos de datos y control fino de índices |
+| Weaviate | Open-source / Cloud | Búsqueda híbrida (texto + vectores) y multi-tenancy |
+| Chroma | Open-source (Embebida) | Prototipado rápido y desarrollo local |
+```
