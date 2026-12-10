@@ -264,3 +264,14 @@ print(resultado["documents"][0])
 
 > [!NOTE]
 > Si usamos el modelo en ingles va bastante bien
+
+# Tarea
+
+* Implemetar un agente con RAG (puede ser gradio o consola)
+* La base de datos vectorial debe guardarse con ChormaDB
+* Se le debe preguntar al usuario la api key de groq
+* El tema del que trata el bot, es a libertad de ustedes
+* Se puede agarrrr y modificar el que tenian
+
+* Una vez que lo tengan completar este link:
+ * https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=FPbD6dnIlUCa1IfSyafYxE4uGCthyi9EnQYg85vv3slUN1dYMFc0WkcwRVlCRExIN0g5ODZJU0o0Qi4u
