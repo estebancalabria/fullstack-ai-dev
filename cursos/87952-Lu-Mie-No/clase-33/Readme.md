@@ -177,3 +177,90 @@ Que base de datos de Embeddings para RAG elijo? Depdende del proyecto?
 | Weaviate | Open-source / Cloud | Búsqueda híbrida (texto + vectores) y multi-tenancy |
 | Chroma | Open-source (Embebida) | Prototipado rápido y desarrollo local |
 ```
+
+# Bases de Datos Vectoriales en Pyton
+
+## ChromaDB
+
+* Google Colab de la clase
+ * https://colab.research.google.com/drive/1sDtfgs3s6EbHaljnc2FxLTmwtRvlsOsZ?usp=sharing
+
+* Instalar libreria de ChromaDB
+
+```
+!pip install chromadb
+```
+
+* Importar librerias y crear el modelo de embeddings
+
+```
+import chromadb
+from sentence_transformers import SentenceTransformer
+
+modelo = SentenceTransformer('all-MiniLM-L6-v2')
+```
+
+* Vamos a crear los documentos
+
+```
+documentos = [
+    "Birds can fly, Dogs are Friendly and Fish can swim",
+    "The president of the United Stat has declared war con comunism",
+    "Rust is becoming more popular each day. Python still rules",
+    "Jensen Huang is on fire. They discover he had many lovers. More than 10"
+]
+```
+
+* Calculamos los embedings para cada documento
+
+```
+# Calculamos los embedings que vamos a guardar en la base de datos
+embeddings = modelo.encode(documentos).tolist()
+
+print(embedings)
+print(len(embeddings[0]))
+```
+
+* Creamos la base de datos de Chroma
+
+```
+# Crear mi mase de datos de ChromaDB
+client = chromadb.PersistentClient(path="./db-chroma")
+
+collection = client.create_collection(name="docs")
+```
+
+* Observamos que creo la carpeta
+
+<img width="648" height="229" alt="image" src="https://github.com/user-attachments/assets/7d31b177-69c0-4957-972d-90039bf1f0d2" />
+
+* Guardamos los embedings en la base de ChromaDB
+
+```
+# Guardo los vectores en la base de ChromaDB
+
+collection.add(
+    documents=documentos,
+    embeddings=embeddings,
+    ids=[str(i) for i in range(len(documentos))]
+)
+```
+
+* Vamos a Prbar nuestra base de ChromaDB
+
+```
+print("Ingrese una palabra en ingles para recuperar el documento que mas tenga que ver con esa palabra")
+pregunta = input("Palabra :")
+
+embeding_pregunnta = modelo.encode([pregunta]).tolist()
+
+resultado = collection.query(
+    query_embeddings=embeding_pregunnta,
+    n_results=1
+)
+
+print(resultado["documents"][0])
+```
+
+> [!NOTE]
+> Si usamos el modelo en ingles va bastante bien
