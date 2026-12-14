@@ -210,3 +210,7 @@ pip install pandas
 ```
 C:\Users\<Usuario>\AppData\Local\Programs\Python\Python313\Lib\site-packages
 ```
+
+---
+# Break hasta y 40
+---
