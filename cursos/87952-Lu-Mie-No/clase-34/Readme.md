@@ -136,3 +136,77 @@
 | **Pixi** | https://pixi.sh/ | Administrador multiplataforma de paquetes y entornos, basado en el ecosistema Conda. También permite gestionar dependencias que no son Python. |
 | **pyenv** | https://github.com/pyenv/pyenv | Permite instalar y administrar múltiples versiones de Python. Se suele combinar con pyenv-virtualenv para gestionar entornos virtuales. |
 
+
+* Creamos una carpeta para tener nuestro proyecto
+
+```
+md proyecto-rag
+```
+
+* Abrir vscode
+
+```
+code .
+```
+
+* Creamoe el entorno virtual
+
+```
+python -m venv .entorno-virtual
+```
+
+* El nomrbe .entorno-virtual es arbitrario, le podes poner el nombre que quieras
+* El punto antes del nombre, es opcional, indica generamente que es una carpeta que no vamos a subir a github
+  * No tiene sentido subir esta carpeta a github. El que se baja los fuentes que instale todo de nuevo
+
+* Por eso creamos el archivo .gitignore
+```
+.entorno_virtual
+```
+
+> [!NOTE]
+> Por convencion el nombre estandar que se usa para el entorno virtual es venv pero puse otro nombre para mostrar que uno le puede poner el nombre que quiere
+
+* Podemos tener varios entornos virtuales por proyecto (no es tan comun)
+* Antes ejecutar nuestro proyecto tenemos que pararnos el entorno virtual
+  * Todas las liberias que se instalen luego que nos paramos en un entorno virtual, se instal ahi y no de forma global
+
+* Para activar el entorno hacemos en cmd
+```
+<nombre-entorno>\Scripts\activate.bat
+```
+
+* En este caso
+```
+.entorno_virtual\Scripts\activate.bat
+```
+
+* Ahora aparece el nombre del entorno antes de la linea de comandos
+```
+(.entorno-virtual) C:\>
+```
+
+* Vamos a ver cuanto espacio ocupa la carpeta .entonno-virtual
+ * Antes de instalar ningua libreria
+   * En mi caso 25 mb
+
+* Instalemos alguna libreria
+
+```
+pip install pandas
+```
+
+ * Luego de Instalar pandas
+   * Ahora ocupa 150 MG
+  
+* Las librerias las instalo en
+
+```
+.entorno-virtual\Lib\site-packages
+```
+
+* Y donde las instalaba antes cuando era global?. En la carpeta del usuario de Windows
+
+```
+C:\Users\<Usuario>\AppData\Local\Programs\Python\Python313\Lib\site-packages
+```
