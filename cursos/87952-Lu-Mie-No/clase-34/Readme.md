@@ -66,4 +66,73 @@
   * Los Open Source me los tengo que descargar en la compu
   * Los Propietarios suelen ser muy granes para descargar a la compu y los uso por medio de api
  
-  
+ > [!NOTE]
+> Segun ChatGPT : De hecho, en RAG productivos es muy habitual utilizar modelos propietarios de embeddings mediante API, en lugar de descargar y ejecutar modelos de Hugging Face.
+
+ | Empresa | Modelo | Dimensiones del embedding | Características |
+|---|---|---:|---|
+| OpenAI | `text-embedding-3-small` | 1536 | Económico, multilingüe |
+| OpenAI | `text-embedding-3-large` | 3072 | Mayor capacidad de representación, multilingüe |
+| Google | `gemini-embedding-001` | Hasta 3072 | Multilingüe, texto y código |
+| Google | `gemini-embedding-2-preview` | Hasta 3072 | Multimodal: texto, imágenes, audio, video y PDF |
+| Cohere | `embed-v5.0-fast` | Hasta 2048 | Multilingüe, rápido, multimodal |
+| Cohere | `embed-v5.0-pro` | Hasta 2048 | Mayor calidad de recuperación, multimodal |
+| Voyage AI | `voyage-4-lite` | Hasta 2048 | Optimizado para costo y latencia |
+| Voyage AI | `voyage-4` | Hasta 2048 | Recuperación multilingüe general |
+| Voyage AI | `voyage-4-large` | Hasta 2048 | Mayor calidad de recuperación |
+| Voyage AI | `voyage-code-4` | Hasta 1024 | Especializado en código |
+
+> [!NOTE]
+> Todo depende del problema, pero cuando me tope con el requerimiento de un cliente de armar un RAG, tengo que considerar que es probable que obtenga mejores resultados utilizando un modelo propietario por medio de API
+
+> [!NOTE]
+> Aca luis me pasa por la cucaracha otros modelos como Amazon (Nova 2 Multimodal Embeddings)
+
+> [!NOTE]
+> Hay plataformas Cloude como Azure que tiene sericisio como AiSearch (ahora se llama distinto) que guarda los vectores y hace calculo de los embeddings en la nube
+
+> [!NOTE]
+> Cada tanto entrar a https://developers.openai.com/api/docs y ver que novedades hay de OpenAI
+
+* Modelos de Embeddings propietarios en la Web
+  * OpenAI
+    * https://developers.openai.com/api/docs/guides/embeddings
+  * Google
+    * https://aistudio.google.com/docs/embeddings
+   
+* PAara el ejemplo de calcular embeddings por api, vamos a usar google proque podemos hacerlo (con bastates limitaciones) de forma gratuita para probar
+
+# Generando Embeddigs por API
+
+## Generar el entorno
+
+* En este caso vamos a prepara el entorno pero vamos a usar entornos virtuales
+  * En python hasta ahora instalamos las librerias globalmente, para todo el usuario/computadora
+  * El problema es que hay proyectos que necesitan versiones especificas de las liberias
+     * Se acuerdan cuando en una clase tuvimos un rato largo luchando con las versiones correctas de las librerias para que funcione
+     * A veces la IA incluso te hace actualizar liberias y romper los sistemas que ya funcionaban, hay que tener cuidado con esto
+  * Para solucionar este tema tenemos los entornos virutal
+     * Un entorno virtual instala las librerias que necesita el proyecto en un entorno aislado (una carpeta distnta, no lo la global) para que el proyecto que estamos haciendo utilice las librerias de ese sandbox y no las global de la computadora
+     * Si se reompen el arbol de dependencia, se rompe solo para el proyecto y no condiciona el resto de los proyectos en la computadora
+     * Contra : duplico espacio. Si instalo la misma libreria en 15 proyectos distintos que usan entornos virtuales, la tengo duplicada 15 veces
+
+> [!NOTE]
+> Tener presente que se suele trabajar con entornos virtuales siempre cuado trabajao en proyectos reales
+
+* Python tiene su administrador de entornos virtuales pero tabien existen otras alternativas:
+
+| Herramienta | Sitio oficial | Ventajas principales |
+|---|---|---|
+| **venv** | https://docs.python.org/3/library/venv.html | Herramienta estándar incluida con Python. No requiere instalaciones adicionales. Simple y liviana. |
+| **virtualenv** | https://virtualenv.pypa.io/ | Alternativa a venv con más opciones de configuración. Compatible con distintas versiones de Python. |
+| **Conda** | https://docs.conda.io/ | Administra entornos, paquetes Python y dependencias externas como bibliotecas C/C++. Permite instalar y seleccionar versiones de Python. Muy utilizado en Data Science y Machine Learning. |
+| **Mamba** | https://mamba.readthedocs.io/ | Alternativa compatible con Conda, con resolución e instalación de paquetes más rápidas. |
+| **Micromamba** | https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html | Versión minimalista e independiente de Mamba. No requiere instalar una distribución completa de Conda. |
+| **uv** | https://docs.astral.sh/uv/ | Muy rápido. Administra versiones de Python, entornos virtuales y dependencias. Puede reemplazar varias herramientas tradicionales como pip y virtualenv. |
+| **Poetry** | https://python-poetry.org/ | Administra dependencias, entornos virtuales y empaquetado de proyectos. Utiliza pyproject.toml y archivos de bloqueo para reproducibilidad. |
+| **Pipenv** | https://pipenv.pypa.io/ | Combina administración de paquetes y entornos virtuales. Utiliza Pipfile y Pipfile.lock para controlar dependencias. |
+| **PDM** | https://pdm-project.org/ | Administrador moderno de proyectos y dependencias. Soporta entornos virtuales, gestión de versiones y estándares actuales de Python. |
+| **Hatch** | https://hatch.pypa.io/ | Administra entornos, proyectos, builds y testing. Especialmente útil para desarrollo y distribución de paquetes Python. |
+| **Pixi** | https://pixi.sh/ | Administrador multiplataforma de paquetes y entornos, basado en el ecosistema Conda. También permite gestionar dependencias que no son Python. |
+| **pyenv** | https://github.com/pyenv/pyenv | Permite instalar y administrar múltiples versiones de Python. Se suele combinar con pyenv-virtualenv para gestionar entornos virtuales. |
+
