@@ -39,6 +39,7 @@
     * multilingual-e5-large
 
 * Revisando los modelos con ChatGPT
+  
 | Modelo (Hugging Face) | Dimensiones del embedding | Parámetros | Tamaño aproximado (FP32) |
 |---|---:|---:|---:|
 | [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) | 384 | 22.7 M | 91 MB |
