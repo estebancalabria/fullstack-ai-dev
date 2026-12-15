@@ -136,3 +136,155 @@
 | **Pixi** | https://pixi.sh/ | Administrador multiplataforma de paquetes y entornos, basado en el ecosistema Conda. También permite gestionar dependencias que no son Python. |
 | **pyenv** | https://github.com/pyenv/pyenv | Permite instalar y administrar múltiples versiones de Python. Se suele combinar con pyenv-virtualenv para gestionar entornos virtuales. |
 
+
+* Creamos una carpeta para tener nuestro proyecto
+
+```
+md proyecto-rag
+```
+
+* Abrir vscode
+
+```
+code .
+```
+
+* Creamoe el entorno virtual
+
+```
+python -m venv .entorno-virtual
+```
+
+* El nomrbe .entorno-virtual es arbitrario, le podes poner el nombre que quieras
+* El punto antes del nombre, es opcional, indica generamente que es una carpeta que no vamos a subir a github
+  * No tiene sentido subir esta carpeta a github. El que se baja los fuentes que instale todo de nuevo
+
+* Por eso creamos el archivo .gitignore
+```
+.entorno_virtual
+```
+
+> [!NOTE]
+> Por convencion el nombre estandar que se usa para el entorno virtual es venv pero puse otro nombre para mostrar que uno le puede poner el nombre que quiere
+
+* Podemos tener varios entornos virtuales por proyecto (no es tan comun)
+* Antes ejecutar nuestro proyecto tenemos que pararnos el entorno virtual
+  * Todas las liberias que se instalen luego que nos paramos en un entorno virtual, se instal ahi y no de forma global
+
+* Para activar el entorno hacemos en cmd
+```
+<nombre-entorno>\Scripts\activate.bat
+```
+
+* En este caso en cmd
+```
+.entorno_virtual\Scripts\activate.bat
+```
+
+* En powershell seria
+
+```
+.\.entorno_virtual\Scripts\Activate.ps1
+```
+
+* Ahora aparece el nombre del entorno antes de la linea de comandos
+```
+(.entorno-virtual) C:\>
+```
+
+* Vamos a ver cuanto espacio ocupa la carpeta .entonno-virtual
+ * Antes de instalar ningua libreria
+   * En mi caso 25 mb
+
+* Instalemos alguna libreria
+
+```
+pip install pandas
+```
+
+ * Luego de Instalar pandas
+   * Ahora ocupa 150 MG
+  
+* Las librerias las instalo en
+
+```
+.entorno-virtual\Lib\site-packages
+```
+
+* Y donde las instalaba antes cuando era global?. En la carpeta del usuario de Windows
+
+```
+C:\Users\<Usuario>\AppData\Local\Programs\Python\Python313\Lib\site-packages
+```
+
+---
+# Break hasta y 40
+---
+
+* Sacar una api key de google en:
+  *  https://aistudio.google.com/api-keys
+
+* Todos los codigos que vamos a usar estan en:
+  * https://aistudio.google.com/docs/embeddings
+ 
+* Crear el archivo calcular-embeddings-google.py
+```
+print("Vamos a calcular embeddings con la API de Google")
+```
+
+*  Lo probamos en entorno
+```
+python calcular-embeddings-google.py
+```
+
+* Instalar las liberias (en el entorno virtual)
+
+```
+pip install google-genai pandas scikit-learn
+```
+
+* Calculamos los embeddings de un documento
+
+```
+from google import genai
+
+print("Vamos a calcular embeddings con la API de Google")
+
+api_key = input("Introduce tu API key de Google: ")
+
+client = genai.Client(api_key=api_key)
+
+documento = "Este es un ejemplo de texto para calcular embeddings con la API de Google."
+
+result = client.models.embed_content( 
+    model="gemini-embedding-001",
+    contents=documento
+)
+
+print("Documento:", documento)
+print("Embedding calculado:", result.embeddings[0].values)
+print("Longitud Embedding:", len(result.embeddings[0].values))
+```
+
+* Mostramos la distancia entre varios documentos
+
+```
+from google import genai
+
+print("Vamos a calcular embeddings con la API de Google")
+
+api_key = input("Introduce tu API key de Google: ")
+
+client = genai.Client(api_key=api_key)
+
+documento = "Este es un ejemplo de texto para calcular embeddings con la API de Google."
+
+result = client.models.embed_content( 
+    model="gemini-embedding-001",
+    contents=documento
+)
+
+print("Documento:", documento)
+print("Embedding calculado:", result.embeddings[0].values)
+print("Longitud Embedding:", len(result.embeddings[0].values))
+```
