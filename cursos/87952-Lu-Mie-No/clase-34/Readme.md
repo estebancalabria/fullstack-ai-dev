@@ -176,9 +176,15 @@ python -m venv .entorno-virtual
 <nombre-entorno>\Scripts\activate.bat
 ```
 
-* En este caso
+* En este caso en cmd
 ```
 .entorno_virtual\Scripts\activate.bat
+```
+
+* En powershell seria
+
+```
+.\.entorno_virtual\Scripts\Activate.ps1
 ```
 
 * Ahora aparece el nombre del entorno antes de la linea de comandos
@@ -214,3 +220,71 @@ C:\Users\<Usuario>\AppData\Local\Programs\Python\Python313\Lib\site-packages
 ---
 # Break hasta y 40
 ---
+
+* Sacar una api key de google en:
+  *  https://aistudio.google.com/api-keys
+
+* Todos los codigos que vamos a usar estan en:
+  * https://aistudio.google.com/docs/embeddings
+ 
+* Crear el archivo calcular-embeddings-google.py
+```
+print("Vamos a calcular embeddings con la API de Google")
+```
+
+*  Lo probamos en entorno
+```
+python calcular-embeddings-google.py
+```
+
+* Instalar las liberias (en el entorno virtual)
+
+```
+pip install google-genai pandas scikit-learn
+```
+
+* Calculamos los embeddings de un documento
+
+```
+from google import genai
+
+print("Vamos a calcular embeddings con la API de Google")
+
+api_key = input("Introduce tu API key de Google: ")
+
+client = genai.Client(api_key=api_key)
+
+documento = "Este es un ejemplo de texto para calcular embeddings con la API de Google."
+
+result = client.models.embed_content( 
+    model="gemini-embedding-001",
+    contents=documento
+)
+
+print("Documento:", documento)
+print("Embedding calculado:", result.embeddings[0].values)
+print("Longitud Embedding:", len(result.embeddings[0].values))
+```
+
+* Mostramos la distancia entre varios documentos
+
+```
+from google import genai
+
+print("Vamos a calcular embeddings con la API de Google")
+
+api_key = input("Introduce tu API key de Google: ")
+
+client = genai.Client(api_key=api_key)
+
+documento = "Este es un ejemplo de texto para calcular embeddings con la API de Google."
+
+result = client.models.embed_content( 
+    model="gemini-embedding-001",
+    contents=documento
+)
+
+print("Documento:", documento)
+print("Embedding calculado:", result.embeddings[0].values)
+print("Longitud Embedding:", len(result.embeddings[0].values))
+```
