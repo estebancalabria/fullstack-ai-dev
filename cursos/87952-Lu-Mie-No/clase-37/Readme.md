@@ -145,3 +145,24 @@ print(response.choices[0].message.content)
 ```
 Buscame [TEMA] en google usando el MCP de PlayWright
 ```
+
+* Probemos otro de SQLITE
+   * https://github.com/jparkerweb/mcp-sqlite
+
+* Segun la documentacion lo hacemos con este json
+
+```
+{
+    "servers": {
+        "MCP SQLite Server": {
+            "type": "stdio",
+            "command": "npx",
+            "args": [
+                "-y",
+                "mcp-sqlite",
+                "<path-to-your-sqlite-database.db>"
+            ]
+        }
+    }
+}
+```
