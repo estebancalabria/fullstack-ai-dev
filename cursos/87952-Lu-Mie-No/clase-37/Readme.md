@@ -110,3 +110,38 @@ print(response.choices[0].message.content)
 
 * Antes de que estuviera el Claude Cowork le podiamos dar tareas a Claude para que interactue con nuestra pc con el Claude Desktop por medio de servidores MCP
    * Ej : Pedirle que te ordene los arhicos de na carpet  
+
+* Registro de servidores MCP
+  * https://registry.modelcontextprotocol.io/
+
+* Vamos a probar MCP con Github copilot
+  * Abrir vscode en una carpeta
+ 
+* Vamos a usar
+  * https://github.com/microsoft/playwright-mcp
+
+* Creamos el archivo mcp.json dentro de la carpeta .vscode
+
+```
+{
+  "servers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    }
+  }
+}
+```
+
+* O se lo podemos pedir a Github Copilot que lo agregue en una terminal de chat
+
+* Lo ejecuto y tiene que decir "running"
+
+* Luego hago algo como
+
+```
+Buscame [TEMA] en google usando el MCP de PlayWright
+```
