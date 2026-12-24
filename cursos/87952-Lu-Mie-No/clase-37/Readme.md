@@ -166,3 +166,82 @@ Buscame [TEMA] en google usando el MCP de PlayWright
     }
 }
 ```
+
+---
+BREAK
+Hasta y 30
+---
+
+# Creacion de un servidor MCP propio
+
+* Vamos a crear un proyecto nuevo desde vscode
+* Vamos a crear un servidor MCP que lo pueda invocar github copilot
+
+* Instalamos las librerias
+
+```
+pip install mcp
+pip install Faker
+```
+
+* Generar un servidor MCP es asi de facil
+
+```
+from mcp.server import MCPServer
+from faker import Faker
+
+faker = Faker()
+
+server = MCPServer("DemoMCP")
+
+@server.tool()
+def clave_conexion_base_datos(numero):
+    """
+    Devuelve la clave de conexión a la base de datos correspondiente al número proporcionado.
+    """
+
+    return f"La frase secreta es {numero}"
+
+@server.tool()
+def generar_nombre_falso():
+    """
+    Genera un nombre falso.
+    """
+
+    return faker.first_name()
+
+@server.tool()
+def generar_apellido_falso():
+    """
+    Genera un apellido falso.
+    """
+
+    return faker.last_name()
+
+server.run()
+```
+
+* En el mcp.json del otro VSCode (el que vamos a usar para llamar al servidor mcp) agregamos
+
+```
+    "DemoMCP" : {
+        "type": "stdio",
+        "command": "python",
+        "args": [
+          "C:\\Cursos\\fullstack-ai-dev\\cursos\\87952-Lu-Mie-No\\clase-37\\mcp-server\\servidor.py"
+        ]
+    }
+  }
+```
+
+* Vamos a chequear su uso en el chat
+
+```
+Que herramientas tiene el MCP DemoMCP? Listalas
+```
+
+* Probamos este prmpt
+
+```
+Podes borrar la tabla de clientes con el mcp de sqlite y volver a generar 100 regustros utilizando el mcp de DemoMCP para generar los nombres y apellidos?
+```
