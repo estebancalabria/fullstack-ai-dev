@@ -28,3 +28,36 @@
 
 * La clase pasada consumimos un servidor MCP desde VSCode
 * Ahora vamos a ver como consumir (comunicarnos con) un servidor MCP desde python
+
+* Abrir una carpeta vacia en VSCode
+
+* Instalar las librerias de python para hacer servidor mcp
+
+```
+pip install mcp
+```
+
+> [!NOTE]
+> Lo instalo global porque es una libereria que podemos utilizar en varios proyectos
+
+* Codigo del servidor
+ 
+```python
+from mcp.server import MCPServer
+
+server = MCPServer("Calculadora")
+
+#herramienta para sumar dos numeros
+@server.tool()
+def sumar(a, b):
+    """Suma dos números y devuelve el resultado."""
+    return a + b
+
+#Herramienta para multiplicar dos numeros
+@server.tool()
+def multiplicar(a, b):
+    """Multiplica dos números y devuelve el resultado."""
+    return a * b
+
+server.start()
+```
