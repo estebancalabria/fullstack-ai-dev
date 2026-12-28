@@ -49,15 +49,228 @@ server = MCPServer("Calculadora")
 
 #herramienta para sumar dos numeros
 @server.tool()
-def sumar(a, b):
+def sumar(a: int, b : int):
     """Suma dos números y devuelve el resultado."""
     return a + b
 
 #Herramienta para multiplicar dos numeros
 @server.tool()
-def multiplicar(a, b):
+def multiplicar(a: int, b: int):
     """Multiplica dos números y devuelve el resultado."""
     return a * b
 
 server.start()
 ```
+
+* Probamos el servidor
+```
+python mcp-server.py
+```
+
+* Vamos a armar un archivo de configuracion para el cliente (en este caso el cliente lo hacemos nosotors)
+
+```json
+{
+    "servers" : {
+        "Calculadora": {
+            "command": "python",
+            "args": ["mcp-server.py"]
+        }
+    }
+}
+```
+
+* Creamos el cliente
+
+* Primero, leemos el archivo de configuracion
+
+```
+import asyncio
+import json 
+import sys
+
+from pathlib import Path
+
+config = json.loads(Path("mcp-config.json").read_text())
+
+print("Configuracion Encontrada")
+print(config)
+```
+
+* Segundo, vamos a inciar el servidor mcp desde el client
+
+```
+import asyncio
+import json 
+import sys
+
+from pathlib import Path
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+## Leemos el archivo de configuracion
+config = json.loads(Path("mcp-config.json").read_text())
+
+print("Configuracion Encontrada")
+print(config)
+
+# Obtenemos la configuracion del servidor "Calculadora"
+server_config = config["servers"]["Calculadora"]
+print("Configuracion del servidor Calculadora:")
+print(server_config)
+
+server_params = StdioServerParameters(
+    command=server_config["command"],
+    args=server_config["args"]
+) 
+
+async def main():
+  print("Ejecutando cliente...")
+  async with stdio_client(server_params) as client:
+    # Aquí puedes interactuar con el cliente
+    print("Cliente ejecutándose...")
+
+
+asyncio.run(main())
+```
+
+* Deberia mostrar
+
+```
+>python mcp-client.py
+Configuracion Encontrada
+{'servers': {'Calculadora': {'command': 'python', 'args': ['mcp-server.py']}}}
+Configuracion del servidor Calculadora:
+{'command': 'python', 'args': ['mcp-server.py']}
+Ejecutando cliente...
+Cliente ejecutándose...
+```
+
+* Vamos a conectarnis con el Servidor MCP y listar las herramientas
+
+```python
+import asyncio
+import json 
+import sys
+
+from pathlib import Path
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+## Leemos el archivo de configuracion
+config = json.loads(Path("mcp-config.json").read_text())
+
+print("Configuracion Encontrada")
+print(config)
+
+# Obtenemos la configuracion del servidor "Calculadora"
+server_config = config["servers"]["Calculadora"]
+print("Configuracion del servidor Calculadora:")
+print(server_config)
+
+server_params = StdioServerParameters(
+    command=server_config["command"],
+    args=server_config["args"]
+) 
+
+async def main():
+  print("Ejecutando cliente...")
+  async with stdio_client(server_params) as (read, write):
+    # Aquí puedes interactuar con el cliente
+    print("Cliente ejecutándose...")
+    print("Iniciando sesion...")
+    
+    async with ClientSession(read, write) as session:
+        print("Sesion inicando session con Servidor MCP...")
+
+        await session.initialize()
+        print("Sesion iniciada correctamente.")
+
+        print("Listando herramienta")
+        herramientas = await session.list_tools()
+        for herramienta in herramientas.tools:
+            print(f"{herramienta.name} - {herramienta.description}")
+
+asyncio.run(main())
+```
+
+* Deberia mostrar
+
+```
+>python mcp-client.py
+Configuracion Encontrada
+{'servers': {'Calculadora': {'command': 'python', 'args': ['mcp-server.py']}}}
+Configuracion del servidor Calculadora:
+{'command': 'python', 'args': ['mcp-server.py']}
+Ejecutando cliente...
+Cliente ejecutándose...
+Iniciando sesion...
+Sesion inicando session con Servidor MCP...
+Sesion iniciada correctamente.
+Listando herramienta
+sumar - Suma dos números y devuelve el resultado.
+multiplicar - Multiplica dos números y devuelve el resultado.
+```
+
+* Ahora llamamos a una herramienta
+
+import asyncio
+import json 
+import sys
+
+from pathlib import Path
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+## Leemos el archivo de configuracion
+config = json.loads(Path("mcp-config.json").read_text())
+
+print("Configuracion Encontrada")
+print(config)
+
+# Obtenemos la configuracion del servidor "Calculadora"
+server_config = config["servers"]["Calculadora"]
+print("Configuracion del servidor Calculadora:")
+print(server_config)
+
+server_params = StdioServerParameters(
+    command=server_config["command"],
+    args=server_config["args"]
+) 
+
+async def main():
+  print("Ejecutando cliente...")
+  async with stdio_client(server_params) as (read, write):
+    # Aquí puedes interactuar con el cliente
+    print("Cliente ejecutándose...")
+    print("Iniciando sesion...")
+    
+    async with ClientSession(read, write) as session:
+        print("Sesion inicando session con Servidor MCP...")
+
+        await session.initialize()
+        print("Sesion iniciada correctamente.")
+
+        print("Listando herramienta")
+        herramientas = await session.list_tools()
+        for herramienta in herramientas.tools:
+            print(f"{herramienta.name} - {herramienta.description}")
+            #Mostrar los parámetros de la herramienta
+            for nombre, parametro in herramienta.input_schema.get("properties", {}).items():
+                print(f"  {nombre} - {parametro.get('type', 'sin tipo')} - {parametro.get('description', 'sin descripción')}")
+
+        #Vamos a llamar a la herramienta para sumar dos números
+        print("Llamando a la herramienta sumar...")
+        resultado = await session.call_tool(
+            "sumar",
+            {"a": 5, "b": 3}
+        )
+
+        # Mostrar el resultado mas lindo
+        print("Resultado de la herramienta sumar: ( 5 + 3)")
+        for contenido in resultado.content:
+            print(f"  {contenido.text}")
+
+
+
+asyncio.run(main())
