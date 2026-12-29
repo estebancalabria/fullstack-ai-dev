@@ -309,3 +309,34 @@ Resultado de la herramienta sumar:
 # Break
 Hasta y 45
 ---
+
+# MCP contra Server Externo
+
+* Esta vez el Servidor MCP esta subido al repositorio de paqueres de NPM
+  
+* Verifiquemos el servidor externo
+```
+npm view @modelcontextprotocol/server-filesystem version
+```
+
+* Creamos un nuevo json
+
+```
+{
+    "servers" : {
+        "FyleSystem": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@modelcontextprotocol/server-filesystem",
+                "C:\\Temp"
+            ]
+        }
+    }
+}
+```
+
+* Copiar el codigo que teniamos antes
+
+```
+``
