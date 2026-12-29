@@ -23,7 +23,10 @@
     * https://x.com/BernieSanders/status/2137267151421767708?s=48
   * Posible Chernobyl de IA
     * #Mundo | Científico renunció a Google y advirtió sobre un posible 'Chernóbil de la IA': "Un incidente grande"
-   
+* Juego de Trapitos
+  * Desarollado con Claude Code
+  * https://www.trapitos.xyz/
+     
 # Crear y Consumir servidor MCP
 
 * La clase pasada consumimos un servidor MCP desde VSCode
@@ -214,6 +217,7 @@ multiplicar - Multiplica dos números y devuelve el resultado.
 
 * Ahora llamamos a una herramienta
 
+```python
 import asyncio
 import json 
 import sys
@@ -274,3 +278,34 @@ async def main():
 
 
 asyncio.run(main())
+```
+
+* Deberia Mostrar
+
+```
+>python mcp-client.py
+Configuracion Encontrada
+{'servers': {'Calculadora': {'command': 'python', 'args': ['mcp-server.py']}}}
+Configuracion del servidor Calculadora:
+{'command': 'python', 'args': ['mcp-server.py']}
+Ejecutando cliente...
+Cliente ejecutándose...
+Iniciando sesion...
+Sesion inicando session con Servidor MCP...
+Sesion iniciada correctamente.
+Listando herramienta
+sumar - Suma dos números y devuelve el resultado.
+  a - integer - sin descripción
+  b - integer - sin descripción
+multiplicar - Multiplica dos números y devuelve el resultado.
+  a - integer - sin descripción
+  b - integer - sin descripción
+Llamando a la herramienta sumar...
+Resultado de la herramienta sumar:
+  8
+```
+
+---
+# Break
+Hasta y 45
+---
