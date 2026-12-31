@@ -845,3 +845,10 @@ asyncio.run(ejecutar_agente())
 
 > [!NOTE]
 > El MCP te permite desacoplar la implementacion de las herramientas del codigo del agente.
+
+> [!NOTE]
+> Se puede usar un MCP de este catalogo https://registry.modelcontextprotocol.io/
+
+* No se olviden de refactorizar y mejorar el codigo!!
+
+
